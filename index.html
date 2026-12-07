@@ -95,7 +95,7 @@ body{
 .aboutSec{margin-bottom:10px;}
 .aboutH{font-size:13px;color:#d8c491;letter-spacing:.08em;margin-bottom:4px;}
 .aboutP{font-size:11.5px;color:#8a7c63;line-height:1.85;}
-/* 游戏内底部：当前曲目 + 歌词 同一行单排显示 */
+/* 游戏内底部：当前曲目同一行单排显示 */
 #nowPlay{
   flex:0 0 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;
   padding:3px 10px calc(6px + env(safe-area-inset-bottom)) 10px;
@@ -520,7 +520,7 @@ body{
 .goalRow .gT{font-size:11px;color:#8a7c62;letter-spacing:.12em;flex:0 0 auto;}
 .goalRow .gV{font-size:11.5px;color:#c0ad86;text-align:right;line-height:1.35;}
 
-/* 营地底部：当前曲目 + 歌词 同一行单排 */
+/* 营地底部：当前曲目同一行单排 */
 .campNP{margin-top:6px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:5px 10px;
   border:1px solid #1d1712;border-radius:10px;background:linear-gradient(180deg,#0c0a09,#090807);
   white-space:nowrap;overflow:hidden;}
@@ -607,7 +607,7 @@ body{
 .railbtn.enh{border-color:rgba(240,196,110,.4);color:#f5dfae;background:linear-gradient(168deg,rgba(66,48,22,.96),rgba(26,20,12,.97));}
 .railbtn.ach{border-color:rgba(150,190,215,.28);color:#cfe0e8;}
 .railbtn[hidden]{display:none;}
-/* 底部播放条：仅曲目，无歌词 */
+/* 底部播放条：仅曲目 */
 #nowPlay{
   margin:0 10px calc(6px + env(safe-area-inset-bottom));
   border-radius:999px;border:1px solid var(--hx-line);border-top:1px solid var(--hx-line);
@@ -700,24 +700,6 @@ body{
 .slotMeta b{color:#d9c59a;font-weight:500;}
 .slotBtns{display:flex;gap:8px;margin-top:10px;}
 .slotBtns .mini{flex:1;}
-/* 歌词预览 */
-.lyricWrap{display:flex;flex-direction:column;gap:10px;}
-.ltabs{display:flex;gap:8px;flex-wrap:wrap;}
-.ltab{
-  font-family:inherit;font-size:12px;color:#a2937a;border-radius:999px;
-  border:1px solid var(--hx-line);background:rgba(20,16,12,.8);padding:7px 14px;
-}
-.ltab.on{color:#f5e2b6;border-color:rgba(240,196,110,.45);background:linear-gradient(168deg,rgba(58,44,22,.95),rgba(24,19,12,.97));}
-.lyricBody{
-  border-radius:var(--hx-r-lg);border:1px solid var(--hx-line);
-  background:linear-gradient(168deg,rgba(28,23,17,.9),rgba(12,10,8,.96));
-  box-shadow:var(--hx-shadow-sm),var(--hx-glow);
-  padding:14px 16px;max-height:52vh;overflow-y:auto;
-}
-.lline{font-size:14px;line-height:2;color:#cdbb95;letter-spacing:.04em;}
-.lline.hi{color:#f3dfae;}
-.lblank{height:12px;}
-.lyricNote{font-size:11px;color:#6f6554;line-height:1.75;margin-top:8px;}
 /* 成就面板 */
 .achPanel{display:flex;flex-direction:column;gap:8px;}
 .achPanel .achItem{border-radius:var(--hx-r-sm);border:1px solid var(--hx-line);background:linear-gradient(168deg,rgba(30,25,19,.9),rgba(14,12,9,.95));padding:9px 11px;}
@@ -987,21 +969,20 @@ body{
 /* ---- 灯语：上移至「开始游戏」上方并放大字号 ---- */
 #mainBtns .noteBox.noteBig{
   width:100%;
-  border:1px solid rgba(240,181,82,.22);
-  border-left:2px solid rgba(240,181,82,.52);
-  border-radius:12px;
-  padding:10px 13px;
+  border:0;
+  border-radius:0;
+  padding:8px 10px;
   margin:0 0 1px;
-  font-size:16px;
-  line-height:1.9;
+  font-size:14.5px;
+  line-height:1.85;
   font-style:italic;
   letter-spacing:.03em;
   text-align:center;
-  color:#cdb691;
-  background:linear-gradient(168deg,rgba(38,28,14,.76),rgba(15,12,8,.90));
-  box-shadow:0 0 22px rgba(240,181,82,.09) inset;
+  color:#c6b191;
+  background:transparent;
+  box-shadow:none;
 }
-#mainBtns .noteBox.noteBig b{color:#f3cd85;font-style:normal;font-weight:500;font-size:17.5px;}
+#mainBtns .noteBox.noteBig b{color:#ecc98a;font-style:normal;font-weight:500;font-size:15.5px;}
 
 /* ---- 主界面线稿层适配暗色 ---- */
 #titleArt>i.scrim{
@@ -1217,7 +1198,7 @@ body{
     <div id="hud"></div>
     <div id="logwrap"><div id="log"></div></div>
     <div id="actions"></div>
-    <div id="nowPlay"><div class="npRow"><span class="lampIco" aria-hidden="true"><i class="halo"></i><i class="flame"></i><i class="wick"></i></span><span class="npDot"></span><b id="nowPlayName">强烈开场</b><span class="npState" id="npState"></span></div></div>
+    <div id="nowPlay"><div class="npRow"><span class="lampIco" aria-hidden="true"><i class="halo"></i><i class="flame"></i><i class="wick"></i></span><span class="npDot"></span><b id="nowPlayName">灯下深渊</b><span class="npState" id="npState"></span></div></div>
     <div id="sideRail">
       <button class="railbtn enh" id="hudEnhance">强化</button>
       <button class="railbtn" id="hudForge">灯房</button>
@@ -1245,7 +1226,7 @@ body{
    灯下深渊 v1.2
    单文件 HTML5 · 离线可运行 · 程序化 BGM / 音效
    ========================================================= */
-var VERSION = '1.6';
+var VERSION = '1.8';
 var FINAL_FLOOR = 50;   /* v1.5：深渊体量由 10 层扩展到 50 层 */
 
 /* ---------------- 基础工具 ---------------- */
@@ -1380,47 +1361,35 @@ function stopSynthBGM() {
   droneNodes = [];
 }
 
-/* ===== 全局 BGM：打包进 APK 的多首 mp3，纯按场景切换 + 原速 1.0 单曲循环 ===== */
-var BGM_RATE = 1.0;                 /* 全部曲目恢复原速，界面不再显示任何倍速 */
+/* ===== 全局 BGM（v1.8）：曲库精简为单曲《灯下深渊》，全局单曲循环 =====
+   需求：不再按场景 / 层级 / 战斗 / 休整 / BOSS 切换曲目；启动动画保持完全静默；
+   通关流程不再播放任何 BGM；界面不再提供点唱机。 */
+var BGM_RATE = 1.0;                 /* 原速 1.0，界面不再显示任何倍速 */
 var BGM_LIST = [
-  { f: 'bgm.mp3',  n: '灯下深渊', orig: true,  dur: 264.65 },  /* 原创 · 休整 */
-  { f: 'bgm2.mp3', n: '残灯回廊', orig: true,  dur: 191.97 },  /* 原创 · 探索 */
-  { f: 'bgm3.mp3', n: '铁与蛆',   orig: true,  dur: 173.79 },  /* 原创 · 战斗 */
-  { f: 'bgm4.mp3', n: '强烈开场', orig: false, dur: 56.95  },  /* 非原创 · 启动/主界面 */
-  { f: 'bgm5.mp3', n: '大漠之夜', orig: false, dur: 57.60  }   /* 非原创 · 通关 */
+  { f: 'bgm.mp3', n: '灯下深渊', orig: true, dur: 264.65 }   /* 唯一曲目 · 全局循环 */
 ];
-/* 点唱机顺序：仅供“关于/曲目信息”展示，不再用于自动跳曲 */
-var BGM_ORDER = [3, 1, 2, 0, 4];
-/* 场景 → 曲目下标：纯场景模式，不再按楼层/层级切曲
-   title=启动与主界面（强烈开场） explore=探索（残灯回廊） combat=战斗（铁与蛆）
-   rest=休整/营地（灯下深渊） end=通关（大漠之夜） */
-var BGM_SCENE = { title: 3, explore: 1, combat: 2, rest: 0, end: 4 };
-var BGM_FILE = BGM_LIST[1].f; /* 兼容旧引用 */
+var BGM_ORDER = [0];                /* 兼容旧引用：曲库只剩一首 */
+/* 场景 → 曲目下标：v1.8 起全部指向唯一曲目，场景只作日志/标注用途 */
+var BGM_SCENE = { title: 0, explore: 0, combat: 0, rest: 0, end: 0 };
+var BGM_FILE = BGM_LIST[0].f; /* 兼容旧引用 */
 var bgmEl = null, bgmFileState = 0; /* 0=未判定 1=可播 2=不可用(回落程序化) */
-var bgmIdx = 3;                     /* 当前曲目下标：启动即为主界面开场曲 */
-var bgmScene = 'title';             /* 当前场景 */
-var bgmLocked = false;              /* 启动流程锁定：启动动画期间与结束后主界面固定开场曲 */
-/* v1.4：局内原创曲会话。一旦开局选定三首原创曲之一，整局（探索/战斗/层级/BOSS/休整/结算）
-   都只维护这一首循环播放，绝不因场景变化切曲、重起或换源；也不提供手动切歌入口。 */
-var runBgmOn = false;               /* 是否处于局内原创曲会话 */
-var runBgmIdx = -1;                 /* 本局固定的原创曲下标（0/1/2） */
-/* v1.5：通关曲锁定。通关瞬间置真，优先级高于局内原创曲会话，
-   保证结算/通关画面播的是通关曲而不是本局循环曲 */
+var bgmIdx = 0;                     /* 唯一曲目下标，不再变化 */
+var bgmScene = 'title';             /* 当前场景标注 */
+var bgmLocked = false;              /* 兼容字段：主界面锁定，v1.8 只剩一首曲，无实际切曲意义 */
+var runBgmOn = false;               /* 兼容字段：局内会话标记 */
+var runBgmIdx = 0;                  /* 兼容字段：局内同样是这一首 */
+/* v1.8：通关后置真，禁止任何场景恢复播放（通关流程完全无 BGM） */
 var bgmEndLock = false;
+/* v1.8：启动动画阶段完全静默，动画结束进入主界面后才起播单曲 */
+var bgmSilentSplash = true;
 
 function bgmTrackName() {
-  var t = BGM_LIST[bgmIdx];
-  return t ? t.n : '未知';
+  var t = BGM_LIST[bgmIdx] || BGM_LIST[0];
+  return t ? t.n : '灯下深渊';
 }
-function bgmIsOrig(i) {
-  var t = BGM_LIST[i === undefined ? bgmIdx : i];
-  return !!(t && t.orig);
-}
-function bgmSrcOf(i) {
-  var t = BGM_LIST[((i % BGM_LIST.length) + BGM_LIST.length) % BGM_LIST.length];
-  return encodeURI(t ? t.f : BGM_LIST[0].f);
-}
-/* 场景判定：纯按玩法场景切曲，不看楼层/层级（深层同样用探索曲循环） */
+function bgmIsOrig() { return true; }
+function bgmSrcOf() { return encodeURI(BGM_LIST[0].f); }
+/* 场景判定保留（供界面/日志标注用途），v1.8 不再影响曲目选择 */
 function bgmSceneOf(mode) {
   if (mode === 'title') return 'title';
   if (mode === 'end') return 'end';
@@ -1428,140 +1397,77 @@ function bgmSceneOf(mode) {
   if (mode === 'rest') return 'rest';
   return 'explore';
 }
-/* 每首原创曲的歌词时间轴：按实测 mp3 时长划分前奏 / 逐行区间 / 尾奏
-   行区间 = (dur - intro - tail) / 行数，逐行映射，与播放进度一一对应，不靠整体比例均分 */
-var BGM_TIMELINE = {
-  '灯下深渊': { intro: 12.0, tail: 9.0 },
-  '残灯回廊': { intro: 8.0,  tail: 8.0 },
-  '铁与蛆':   { intro: 6.0,  tail: 6.0 }
-};
-/* 取当前曲目的时间轴（实际时长与内置时长偏差超过 0.5s 时按比例校准，避免不同码率串行） */
-function bgmTimelineOf(name) {
-  var t = BGM_LIST[bgmIdx];
-  var base = { intro: 8.0, tail: 6.0, dur: (t && t.dur) ? t.dur : 180 };
-  var tl = BGM_TIMELINE[name];
-  if (tl) { base.intro = tl.intro; base.tail = tl.tail; }
-  var real = (bgmEl && bgmEl.duration) ? bgmEl.duration : 0;
-  if (real && isFinite(real) && real > 1 && base.dur > 1) {
-    var k = real / base.dur;
-    if (k > 1.03 || k < 0.97) {
-      base.intro = base.intro * k;
-      base.tail = base.tail * k;
-      base.dur = real;
-    }
-  }
-  return base;
+/* 是否处于静默态：关闭音乐 / 启动动画 / 通关结算，这三种情况都不出声 */
+function bgmIsSilent() {
+  /* window.__splashLock：boot 阶段启动动画未结束时置真，任何路径都不得起播 */
+  return !bgmOn || bgmEndLock || bgmSilentSplash || !!window.__splashLock;
 }
-/* 当前歌词行：按曲目时间轴（currentTime 落在第几行区间）逐行映射 */
-function bgmLyricLine() {
-  if (!bgmOn) return '';
-  if (!bgmIsOrig()) return '';
-  var name = bgmTrackName();
-  var tab = lyricLines(name);
-  if (!tab || !tab.length) return '';
-  if (!bgmEl || bgmEl.currentTime === undefined) return tab[0];
-  var tl = bgmTimelineOf(name);
-  var span = tl.dur - tl.intro - tl.tail;
-  if (!(span > 0)) span = tl.dur * 0.86;
-  var step = span / tab.length;
-  var t = bgmEl ? (bgmEl.currentTime || 0) : 0;
-  if (t < tl.intro) return tab[0];          /* 前奏里先显示首句，不空行 */
-  var i = Math.floor((t - tl.intro) / step);
-  if (i < 0) i = 0;
-  if (i >= tab.length) i = tab.length - 1;
-  return tab[i];
-}
-/* 把当前曲目名刷到界面：主界面与局内各一处，曲名只显示一次；局内不再显示歌词 */
+/* 把当前曲名刷到界面：全局只有一首，静默态显示「静默」 */
 function updateNowPlay() {
   try {
     if (typeof document === 'undefined') return;
-    var nm = bgmOn ? bgmTrackName() : '静默';
+    var silent = bgmIsSilent();
+    var nm = silent ? '静默' : bgmTrackName();
     var e = document.getElementById('nowPlayName');
     if (e) {
       if (e.textContent !== nm) e.textContent = nm;
-      var t = BGM_LIST[bgmIdx];
-      e.setAttribute('data-orig', t && t.orig ? '1' : '0');
+      e.setAttribute('data-orig', '1');
     }
     var w = document.getElementById('nowPlay');
-    if (w) { if (bgmOn) w.classList.remove('mute'); else w.classList.add('mute'); }
+    if (w) { if (silent) w.classList.add('mute'); else w.classList.remove('mute'); }
     var e2 = document.getElementById('campNPName');
     if (e2 && e2.textContent !== nm) e2.textContent = nm;
     var w2 = document.getElementById('campNP');
-    if (w2) { if (bgmOn) w2.classList.remove('mute'); else w2.classList.add('mute'); }
+    if (w2) { if (silent) w2.classList.add('mute'); else w2.classList.remove('mute'); }
   } catch (er) {}
 }
-/* 切到第 i 首，autoplay=false 只换源不播 */
+/* 兼容接口：曲库只剩一首，任何切换请求都收敛到这首；同一首仍在播时只续播，不重设源、不归零进度 */
 function switchFileBGM(i, autoplay) {
-  if (!BGM_LIST.length) return;
-  var want = ((i % BGM_LIST.length) + BGM_LIST.length) % BGM_LIST.length;
+  bgmIdx = 0;
   var a = initFileBGM();
-  if (!a || bgmFileState === 2) { bgmIdx = want; updateNowPlay(); return; }
-  var wantSrc = bgmSrcOf(want);
-  var curSrc = '';
-  try { curSrc = decodeURI(a.src || ''); } catch (e) { curSrc = a.src || ''; }
-  /* 同一首仍在播：只续播，不重设 src、不归零进度（启动锁定与重复场景调用都走这里） */
-  var same = !!curSrc && curSrc.indexOf(wantSrc) >= 0 && !a.paused && a.currentTime > 0 && autoplay !== false;
-  bgmIdx = want;
-  if (same) {
-    try { a.loop = true; a.playbackRate = BGM_RATE; } catch (e) {}
-    updateNowPlay();
-    return;
-  }
+  if (!a || bgmFileState === 2) { updateNowPlay(); return; }
+  if (bgmIsSilent()) { updateNowPlay(); return; }   /* 静默期不换源、不起播 */
   try {
-    a.src = wantSrc;
-    a.loop = true;                    /* 单曲循环完整播放，播完不跳曲 */
-    a.playbackRate = BGM_RATE;        /* 原速 1.0 */
+    if (!/bgm\.mp3/.test(decodeURI(a.src || ''))) a.src = bgmSrcOf();
+    a.loop = true;                      /* 单曲循环完整播放，播完不跳曲 */
+    a.playbackRate = BGM_RATE;          /* 原速 1.0 */
   } catch (e) {}
   updateNowPlay();
   if (autoplay === false) return;
+  if (!a.paused && a.currentTime > 0) return;       /* 同一首仍在播：续播不重起 */
   try {
-    a.currentTime = 0;
     a.volume = 0.85;
     var p = a.play();
     if (p && p.catch) p.catch(function () { /* 自动播放被拦截，等首次手势再试 */ });
   } catch (e) {}
 }
-/* 点唱机顺序换曲（仅菜单手动点播时使用，正常播放不自动换曲） */
-function nextFileBGM() {
-  var pos = BGM_ORDER.indexOf(bgmIdx);
-  var nxt = BGM_ORDER[(pos < 0 ? 0 : pos + 1) % BGM_ORDER.length];
-  switchFileBGM(nxt, true);
-}
 
-/* ---------------- v1.4 局内原创曲会话 ---------------- */
-var RUN_BGM_POOL = [0, 1, 2];       /* 三首原创曲：bgm.mp3 / bgm2.mp3 / bgm3.mp3 */
-/* 当前生效的局内曲目：优先会话锁定值，其次存档值，最后当前播放值 */
-function currentRunBgmIdx() {
-  if (runBgmOn && runBgmIdx >= 0) return runBgmIdx;
-  if (typeof G !== 'undefined' && G && G.bgmIdx !== undefined && G.bgmIdx !== null && G.bgmIdx >= 0) return G.bgmIdx | 0;
-  return bgmIdx;
-}
-/* 开局/读档：锁定本局原创曲并保证它按 loop 原速播放（同一首则续播，不重起） */
+/* ---------------- 局内会话（v1.8：单曲，会话只是状态标记） ---------------- */
+function currentRunBgmIdx() { return 0; }
+function pickRunBgmIdx() { return 0; }   /* 兼容旧引用：不再随机抽曲 */
+/* 开局/读档：保证单曲按 loop 原速播放（同一首续播，不重起） */
 function beginRunBGM(idx) {
   bgmEndLock = false;
-  var want = (idx === undefined || idx === null || idx < 0 || RUN_BGM_POOL.indexOf(idx | 0) < 0) ? pickRunBgmIdx() : (idx | 0);
   runBgmOn = true;
-  runBgmIdx = want;
-  if (typeof G !== 'undefined' && G) G.bgmIdx = want;
+  runBgmIdx = 0;
+  if (typeof G !== 'undefined' && G) G.bgmIdx = 0;
   bgmScene = 'run';
+  bgmIdx = 0;
   if (!bgmEl || bgmFileState === 0) initFileBGM();
-  if (bgmIdx !== want) switchFileBGM(want, bgmOn);
-  else {
-    try { if (bgmEl) { bgmEl.loop = true; bgmEl.playbackRate = BGM_RATE; } } catch (e) {}
-    if (bgmOn) playFileBGM();
-  }
+  if (bgmOn) playFileBGM();
   updateNowPlay();
-  return want;
+  return 0;
 }
 /* 离开局内（回主界面）：结束本次会话 */
 function endRunBGM() {
   runBgmOn = false;
-  runBgmIdx = -1;
+  runBgmIdx = 0;
 }
-/* 循环守护：loop 被系统/WebView 丢弃、或播放被抢占暂停时，原地回到开头续播同一首，绝不换曲 */
+/* 循环守护：loop 被系统/WebView 丢弃、或播放被抢占暂停时，原地回到开头续播同一首 */
 function bgmLoopGuard() {
   try {
     if (!bgmOn || bgmFileState !== 1 || !bgmEl) return;
+    if (bgmEndLock || bgmSilentSplash || window.__splashLock) return;
     if (typeof document !== 'undefined' && document.hidden) return;
     var a = bgmEl;
     if (a.loop !== true) a.loop = true;
@@ -1579,17 +1485,7 @@ var bgmGuardTimer = null;
 function startBGMGuard() {
   if (bgmGuardTimer) return;
   try {
-    bgmGuardTimer = setInterval(function () {
-      bgmLoopGuard();
-      /* 局内固定曲保护：场景/层级/战斗一律不得把本局原创曲换掉 */
-      if (runBgmOn && !bgmEndLock && bgmOn && bgmEl && bgmFileState === 1) {
-        var want = currentRunBgmIdx();
-        try {
-          var ws = bgmSrcOf(want);
-          if (bgmIdx !== want && bgmEl.src.indexOf(ws) < 0) switchFileBGM(want, true);
-        } catch (e) {}
-      }
-    }, 900);
+    bgmGuardTimer = setInterval(function () { bgmLoopGuard(); }, 900);
   } catch (e) {}
 }
 
@@ -1600,22 +1496,22 @@ function initFileBGM() {
     bgmFileState = 2; return null;
   }
   var a = new Audio();
-  a.src = bgmSrcOf(bgmIdx);
+  a.src = bgmSrcOf();
   a.loop = true; /* 单曲循环：一首曲子完整播完再从头上继续，不切到别的曲子 */
   a.preload = 'auto';
   a.volume = 0.85;
   a.playbackRate = BGM_RATE;         /* 原速 1.0 */
   a.addEventListener('ended', function () {
     /* 兜底：某些 WebView 在 loop 失效时仍会触发 ended，这里原地回到开头循环同一首 */
-    try { a.currentTime = 0; if (bgmOn) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    try { a.currentTime = 0; if (bgmOn && !bgmIsSilent()) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
     updateNowPlay();
   });
   a.addEventListener('timeupdate', function () { updateNowPlay(); });
   a.addEventListener('error', function () {
     if (bgmFileState === 2) return;
-    /* 不因单曲异常自动换曲（需求：不自动换曲），直接回落程序化 BGM */
+    /* 单曲异常不换曲，直接回落程序化 BGM */
     bgmFileState = 2;
-    try { if (bgmOn) startSynthBGM(bgmMode || 'explore'); } catch (e) {}
+    try { if (bgmOn && !bgmIsSilent()) startSynthBGM(bgmMode || 'explore'); } catch (e) {}
     updateNowPlay();
   });
   bgmEl = a;
@@ -1632,7 +1528,7 @@ function unlockBGMOnce() {
   if (bgmUnlocked) return;
   bgmUnlocked = true;
   try {
-    if (bgmOn && bgmEl && bgmEl.paused) { playFileBGM(); }
+    if (bgmOn && !bgmIsSilent() && bgmEl && bgmEl.paused) { playFileBGM(); }
   } catch (e) {}
 }
 function bindBGMUnlock() {
@@ -1642,12 +1538,13 @@ function bindBGMUnlock() {
       document.addEventListener(evs[i], unlockBGMOnce, { once: true, passive: true });
     }
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && bgmOn && bgmEl && bgmEl.paused) { try { playFileBGM(); } catch (e) {} }
+      if (!document.hidden && bgmOn && !bgmIsSilent() && bgmEl && bgmEl.paused) { try { playFileBGM(); } catch (e) {} }
     });
   } catch (e) {}
 }
 
 function playFileBGM() {
+  if (bgmIsSilent()) { updateNowPlay(); return false; }   /* 静默期不播 */
   var a = initFileBGM();
   if (!a || bgmFileState === 2) return false;
   try {
@@ -1665,11 +1562,6 @@ function playFileBGM() {
 
 function pauseFileBGM() { if (bgmEl) { try { bgmEl.pause(); } catch (e) {} } }
 
-/* 局内固定曲：选定职业进入探索时抽定一首原创曲（0/1/2 均为内置原创），整局沿用 */
-function pickRunBgmIdx() {
-  var pool = [0, 1, 2];
-  return pool[Math.floor(Math.random() * pool.length)];
-}
 /* 把播放进度定位到 sec 秒（元数据就绪后再定位，避免 seek 失败） */
 function seekFileBGM(sec) {
   var a = initFileBGM();
@@ -1690,107 +1582,42 @@ function seekFileBGM(sec) {
 function bgmProgressSec() {
   try { return (bgmEl && bgmEl.currentTime > 0) ? bgmEl.currentTime : 0; } catch (e) { return 0; }
 }
-/* 场景入口：v1.3 起局内不再按场景/楼层切曲，只在整局固定曲之间切换 */
+/* 场景入口（v1.8）：全局只有一首曲，任何场景都在播同一首；通关场景直接静默 */
 function startBGM(mode) {
   bgmMode = mode || bgmMode || 'title';
-  if (mode === 'end') bgmEndLock = true;   /* v1.5：通关曲优先级最高 */
-  /* v1.5：通关曲锁定期间，探索/战斗/休整/标题等任何场景都不得把通关曲切走 */
-  if (bgmEndLock && mode !== 'end') {
+  /* 通关：不再播放任何 BGM，并锁死后续恢复 */
+  if (mode === 'end') {
+    bgmEndLock = true;
+    bgmSilentSplash = false;
     bgmScene = 'end';
-    if (bgmIdx !== BGM_SCENE.end) switchFileBGM(BGM_SCENE.end, bgmOn);
-    else {
-      try { if (bgmEl) { bgmEl.loop = true; bgmEl.playbackRate = BGM_RATE; } } catch (e) {}
-      if (bgmOn) playFileBGM();
-    }
+    bgmIdx = 0;
+    stopBGM();
     updateNowPlay();
     return;
   }
-  /* 局内原创曲会话最优先：整局只维护这一首，任何场景参数都不得改变它（通关曲除外） */
-  if (runBgmOn && !bgmEndLock) {
-    var fixed = currentRunBgmIdx();
-    bgmScene = 'run';
-    if (bgmIdx !== fixed) switchFileBGM(fixed, bgmOn);
-    else {
-      try { if (bgmEl) { bgmEl.loop = true; bgmEl.playbackRate = BGM_RATE; } } catch (e) {}
-      if (bgmOn) playFileBGM();
-    }
-    if (bgmOn && bgmFileState === 2) startSynthBGM(bgmMode);
-    updateNowPlay();
-    return;
-  }
-  /* 局内（已有固定曲）优先：整局沿用，不因战斗/休整/结算改变 */
-  if (!bgmEndLock && typeof G !== 'undefined' && G && !G.over && G.bgmIdx !== undefined && G.bgmIdx !== null) {
-    runBgmOn = true;
-    runBgmIdx = G.bgmIdx | 0;
-    bgmScene = 'run';
-    if (bgmIdx !== G.bgmIdx) switchFileBGM(G.bgmIdx, bgmOn);
-    else {
-      try { if (bgmEl) { bgmEl.loop = true; bgmEl.playbackRate = BGM_RATE; } } catch (e) {}
-      if (bgmOn) playFileBGM();
-    }
-    if (bgmOn && bgmFileState === 2) startSynthBGM(bgmMode);
-    updateNowPlay();
-    return;
-  }
-  /* 主界面/启动：固定开场曲 */
-  if (bgmLocked && bgmMode === 'title') bgmMode = 'title';
-  var sc = bgmSceneOf(bgmMode);
-  var changed = (sc !== bgmScene);
-  bgmScene = sc;
-  if (changed || !bgmEl || bgmFileState === 0) {
-    bgmIdx = BGM_SCENE[sc] === undefined ? 0 : BGM_SCENE[sc];
-    switchFileBGM(bgmIdx, bgmOn);
-  }
-  if (!bgmOn) return;
+  /* 通关后回到主界面：解除静默，单曲重新起播 */
+  if (mode === 'title') bgmEndLock = false;
+  if (bgmEndLock) { updateNowPlay(); return; }
+  bgmSilentSplash = false;   /* 非启动静默场景：允许起播 */
+  bgmScene = (mode === 'title') ? 'title' : 'run';
+  bgmIdx = 0;
+  if (!bgmOn) { updateNowPlay(); return; }
   if (playFileBGM()) { stopSynthBGM(); return; }
   startSynthBGM(bgmMode);
 }
-/* 启动阶段播开场曲：启动动画开始即起播，并锁住主界面场景，结束后只续播不重起 */
+/* 启动阶段：v1.8 启动动画全程静默，进入主界面后再起播（此函数仅在动画结束后调用） */
 function startTitleBGM() {
-  /* 幂等：已锁定并正在播开场曲时只续播，不重新起播、不切曲 */
-  var same = (bgmScene === 'title' && !!bgmEl && bgmIdx === BGM_SCENE.title && !bgmEl.paused && bgmEl.currentTime > 0);
-  endRunBGM(); /* 回到主界面即结束局内原创曲会话 */
+  endRunBGM();
   bgmEndLock = false;
   bgmLocked = true;
   bgmMode = 'title';
   bgmScene = 'title';
-  bgmIdx = BGM_SCENE.title;
-  if (!bgmOn || same) { updateNowPlay(); return; }
-  switchFileBGM(bgmIdx, true);
+  bgmIdx = 0;
+  if (bgmSilentSplash) { bgmSilentSplash = false; }
+  if (!bgmOn) { updateNowPlay(); return; }
+  if (playFileBGM()) { stopSynthBGM(); return; }
+  switchFileBGM(0, true);
 }
-
-/* 歌词密文内置：Base64( UTF8 明文 XOR 密钥 )，运行期按密钥解密，源码中不含明文歌词 */
-var LRC_KEY = 'DXSYv13#LampKeep2026';
-var LRC_CIPHER = {
-  '灯下深渊': 'ocTjvMyk1q7NhNzya4PX0daKiNPCwbbJ+9SetEaE4tqt+eyUirDVrcu/0vZW16icqun8lt7Vgu2y1aOKocjrU5CDisvz+Yj54oDo+tefihah5eK826HWrviE0/ii8Np61J+909nPtPng2LCepM/dlfXyRZiCsdeq7LDswJO1jMv222eZ3+2D6J3Wuqejwte80aITxM3Ri+jkg+3h1aq20/7SWb/+oNWpxoft5WuN8v/XrJre5s629ObYtK+p2cuY/tVvlp291oz2vuH4kKSqy/PmTZbL64HJutiFqa3jwr/sptuN/oT//EGA6trUpave+9+34fbUvIZshuzfru3Ol7S0ONP62Lfh/dmGk2yE0/Cv3e6Yh4AS08zztsLo1JeXq/3mlPHwgP+ROtu057zr05+skcTW5YnK8UWD55vVgoeh58u9zLfVq92F1txBgNvw1oi53vHoc7zIsdebx4nYwGuA7dvUpYLe+8C20N/UtIOp0O96rfDVl6+w1KP0v87ZVtSDkqr03ZbD9YHKtNi1nKHv4lORsJzH9OqLx/qD3foS1bqdo97XeZO5mMTK5WeWw/SC5JrZmJ6h/Od5kLyRx/ThiN/zgOD5ONezmaDg2L/BgNWbxkGF3vuB2P/UuKMWrPbjvcu+1avda4XF+4DtwNSsstPU1nO//qDVu+OE6Plrjdro1Kid0cXo',
-  '残灯回廊': 'ofrKvOqZ1rLwhP3Ia4DH6desmtHY07XR5zvbp9aF1fus/+GWgoQS3uvstMT21LuIqNvXl9Hhjd+vOtW3673t2ZO4vsXAy02U8+WA34rUirah9+tTn4qixdb2iM7LgPX+27CyFqHX27zIsdaqwYfk4UGA0tbajovR3ty6zt4R1b/FhdfKrvbImI23ONPL67vnz9app6X2xVCv3uWUi7jbtfm+4fiRpKopqun8mcvsgOOY1Iq2otHUeZ+yjsf04YvQ/IPSwTjVvZyiwPy/24rVkNlBiMflgd3w1bKL0cbht+Tl2K6BRonYwK7w71DahYLT0dJzvP6a1qLQhdX7QYDk7NaIudDZ/bTD8tWJmWyF0eqi8NqVtYrUlv1Su+zG1KapbInYwK7w71DXuJnT38a2/cI71rjShMnErP/hlIiKEtL4wrv73dmdh6nm15bWwG+VroDWjs6+z9Cfm5vG6NVNltrjgM6l1Yy+os3nsMuhOcbP7ovo5IP5+daKiBas9ve+6q7Vt/qH5s6j2uJ61Lij0f/Btvf12Z2KpNbCUK7L5paAkdqG5r7byHzXu7Ko2sGZyNiAzrrWtbRksOzAn7a/xNblhdfPgvrZ',
-  '铁与蛆':   'rcvSvOqZ1avdh+T7ouLpUNujs9PY8LXR59a6uqXm4Xqv2MWUib7XlN2x1NWRuZ/Gy9uL7e5FgMCD1bqdotvgvO2v1q33a4rs94L469SCk9L+3nOxyanWncyE5P2t7PR627KR0MzJtunH16icqNzNUK3v75iFn9ul/r3q6nzVi6Oo2eZQr93BlIq7Et/u8Lb9wtSvi6vP+pj/w2+Yk7DXiMy/0PJW1rKMqd/llczsb5SPkNaOybHT2VbXu7Ko2eCY5cxvmI2p14fGvvblVtS8iarV1pTz5YHImDrVveS/2PmRkYsDq+rNl8DFgtCKOtS8zr7SyZCylMTs2Yv424Pd0zjXs5mj2f69zLcTxcXsit7cgOXi1oi5PKDl87zkndWr3YXV8K7qxlDUuKPe6ui35PnVjoOp8N6ZyvZvlIq71JrlsPTYn6yRA6rp/JfQ0YP+l9a7iKDl87zguNax1WuI+OCD1PLblYQWotDCvOad15vBh+ryQY3a6du3vtHe3Lv229mbo2yE4tqt+eyXpIw408LVtcTT'
-};
-function lrcDecode(str) {
-  try {
-    var bin = '';
-    if (typeof atob === 'function') bin = atob(str);
-    var k = LRC_KEY, out = '';
-    for (var i = 0; i < bin.length; i++) out += String.fromCharCode(bin.charCodeAt(i) ^ k.charCodeAt(i % k.length));
-    return decodeURIComponent(escape(out));
-  } catch (e) { return ''; }
-}
-var LRC_CACHE = {};
-/* 取某曲歌词行（未内置歌词的曲目返回 null） */
-function lyricLines(name) {
-  if (!name) return null;
-  if (LRC_CACHE[name] !== undefined) return LRC_CACHE[name];
-  var c = LRC_CIPHER[name], arr = c ? lrcDecode(c).split('\n') : null;
-  if (arr) {
-    var keep = [];
-    for (var i = 0; i < arr.length; i++) if (arr[i]) keep.push(arr[i]);
-    arr = keep;
-  }
-  LRC_CACHE[name] = (arr && arr.length) ? arr : null;
-  return LRC_CACHE[name];
-}
-/* 是否内置歌词（用于歌词预览：未内置的曲目不显示） */
-function hasLyric(name) { return !!lyricLines(name); }
 
 function stopBGM() {
   pauseFileBGM();
@@ -1800,6 +1627,8 @@ function stopBGM() {
 
 function startSynthBGM(mode) {
   if (!bgmOn) return;
+  /* v1.8：启动动画与通关结算期间静默，程序化兜底音同样不得出声 */
+  if (bgmIsSilent()) return;
   initAudio();
   if (!audioReady) return;
   if (bgmMode === mode && droneNodes.length) return;
@@ -1862,7 +1691,7 @@ function toggleSFX() {
   sfxOn = !sfxOn; sfx('click'); toast('音效 ' + (sfxOn ? '开' : '关'));
 }
 
-var VERSION = '1.6';   /* 版本号统一在文件头声明 */
+var VERSION = '1.8';   /* 版本号统一在文件头声明 */
 (function(){
   var _sfx = sfx;
   sfx = function(n){
@@ -4824,7 +4653,7 @@ var CAMP_LORE = [
   '灯语：别回头看，回头的人最后都成了墙。',
   '灯语：光只够照见下一步，那就够了。',
   '灯语：遇见举灯的人，先看他的影子落在哪边。',
-  '灯语：五十层之下还有回声，别以为那是同伴。',
+  '灯语：深渊之下还有回声，别以为那是同伴。',
   '灯语：把最后一截灯芯留给最深的夜。',
   '灯语：深渊不吃亮，只吃犹豫。'
 ];
@@ -4837,7 +4666,7 @@ function renderCamp() {
 
   /* v1.6：主界面只保留开场文案；最深/最高/胜局/行囊储备/灯房加成/本次目标区块已移除 */
   t.innerHTML =
-    '<div class="campIntro">灯芯只剩最后一截。<b>拾起它，往下走。</b><br>深渊有五十层，每一层的墙都记得谁走到过这里。</div>';
+    '<div class="campIntro">灯芯只剩最后一截。<b>拾起它，往下走。</b></div>';
 
   /* 页脚：只留版本信息，音乐/音效开关已移入游戏菜单 */
   var foot = el('campFoot');
@@ -5126,9 +4955,6 @@ function toggleRow(label, on, key) {
 function showCampMenu() {
   var has = hasRunSave();
   var html = toggleRow('背景音乐', bgmOn, 'bgm') + toggleRow('音效', sfxOn, 'sfx');
-  html += '<div class="row"><div class="rowmain"><div class="rn">歌词预览</div>' +
-    '<div class="rd">查看内置原创曲目的歌词</div></div>' +
-    '<div class="rowbtn"><button class="mini" data-mg="lyric">查看</button></div></div>';
   html += '<div class="row"><div class="rowmain"><div class="rn">关于本游戏</div>' +
     '<div class="rd">相关条款 · 音乐原创 · 版本信息</div></div>' +
     '<div class="rowbtn"><button class="mini" data-mg="about">查看</button></div></div>';
@@ -5141,93 +4967,37 @@ function showCampMenu() {
       if (k === 'bgm') { toggleBGM(); showCampMenu(); return; }
       if (k === 'sfx') { toggleSFX(); showCampMenu(); return; }
       if (k === 'resume') { closeModal(); resumeRun(getCurSlot()); return; }
-      if (k === 'lyric') { openLyricPreview(showCampMenu); return; }
       if (k === 'about') { showAbout(showCampMenu); return; }
     });
   });
 }
 
-/* 关于本游戏：玩法、条款与音乐原创说明 */
+/* 关于本游戏：玩法、条款与音乐说明（v1.8 重写：单曲循环 / 无开场与通关曲） */
 function showAbout(back) {
-  var origList = [], otherList = [];
-  for (var i = 0; i < BGM_LIST.length; i++) (BGM_LIST[i].orig ? origList : otherList).push(BGM_LIST[i].n);
   var html =
     '<div class="aboutSec"><div class="aboutH">关于本游戏</div>' +
     '<div class="aboutP">《灯下深渊》是一部单机文字地下城生存游戏：提着最后一截灯芯往下走，' +
-    '在灯火、理智、饱食与饮水之间做取舍，撑过十层就是一夜。<br>' +
+    '在灯火、理智、饱食与饮水之间做取舍。<br>' +
     '当前版本 v' + VERSION + '　·　离线运行，无需联网，无广告与内购。</div></div>' +
     '<div class="aboutSec"><div class="aboutH">相关条款</div>' +
     '<div class="aboutP">1. 本作仅供个人娱乐游玩，不提供任何付费项目。<br>' +
     '2. 不收集任何个人信息；存档只写入本机，卸载应用或清除数据后将无法恢复。<br>' +
     '3. 游戏内的世界观、人物与事件均为虚构，如有雷同纯属巧合；请勿模仿其中的危险行为。<br>' +
     '4. 未经作者许可，请勿用于商业用途、二次分发或拆包再发布。</div></div>' +
-    '<div class="aboutSec"><div class="aboutH">音乐原创</div>' +
-    '<div class="aboutP">本作原创曲目共 8 首，词曲创意与演唱提示由作者完成：<br>' +
-    '01 灯下深渊　02 残灯回廊　03 铁与蛆　04 层主之名<br>' +
-    '05 熄灭　06 拾回来的人　07 灯下之厅　08 一夜<br>' +
-    '当前版本内置曲目 ' + origList.join(' · ') + ' 三首原创均按原速完整播放，单曲循环；选定职业进入探索后随机抽取其中一首作为本局主题曲，' +
-    '此后整局沿用它——不按场景、也不按楼层切歌，单曲自动循环；死亡休整同样继续，通关时切换到通关曲。<br>' +
-    '音乐著作权归作者所有。</div></div>' +
-    '<div class="aboutSec"><div class="aboutH">歌词预览</div>' +
-    '<div class="aboutP">本作已内置歌词的原创曲目可在下方查看歌词，只列出真正内置的曲目。<br>' +
-    '<div class="modalBtns" style="margin-top:8px;"><button class="mini" data-lyric="1">打开歌词预览</button></div></div></div>' +
-    '<div class="aboutSec"><div class="aboutH">其他音乐</div>' +
-    '<div class="aboutP">另有 ' + otherList.join(' · ') + ' 两首为外部授权/素材曲目，仅作氛围衬托使用，' +
-    '不属于本作原创作品，不计入上述原创版权范围。</div></div>' +
+    '<div class="aboutSec"><div class="aboutH">音乐</div>' +
+    '<div class="aboutP">本版本全作只保留一首原创曲《灯下深渊》，全程单曲循环：' +
+    '主界面、探索、战斗、休整与结算都是这同一首曲子，不按场景切歌，也不按楼层切歌。<br>' +
+    '启动动画保持纯视觉，完全无声；通关流程不再播放任何背景音乐，结算画面安静收束。<br>' +
+    '本版本未内置歌词，也不提供歌词预览入口；音乐著作权归作者所有。</div></div>' +
     '<div class="hintline">感谢每一次下潜。</div>' +
     '<div class="modalBtns" style="margin-top:8px;"><button class="mini wide" data-back="1">返回</button></div>';
   showModal('说明', html, function (box) {
     box.addEventListener('click', function (ev) {
-      if (ev.target.closest('[data-lyric]')) { openLyricPreview(function () { showAbout(back); }); return; }
       if (ev.target.closest('[data-back]')) {
-        secureScreen(false);
         if (typeof back === 'function') back(); else closeModal();
       }
     });
   });
-}
-
-/* 歌词预览：只展示本作真正内置歌词的曲目，进入时由 JS 桥开启 FLAG_SECURE 防截屏 */
-function lyricTrackNames() {
-  var out = [];
-  for (var i = 0; i < BGM_LIST.length; i++) { if (hasLyric(BGM_LIST[i].n)) out.push(BGM_LIST[i].n); }
-  return out;
-}
-function openLyricPreview(back) {
-  var names = lyricTrackNames();
-  var idx = 0;
-  if (!names.length) {
-    showModal('歌词预览', '<div class="hintline">本版本暂未内置歌词。</div>');
-    return;
-  }
-  function build() {
-    var tabs = '';
-    names.forEach(function (n, i) {
-      tabs += '<span class="ltab' + (i === idx ? ' on' : '') + '" data-lt="' + i + '">' + n + '</span>';
-    });
-    var lines = lyricLines(names[idx]) || [];
-    var body = lines.map(function (l) { if (!l) return '<div class="lblank"></div>'; return '<div class="lline">' + l + '</div>'; }).join('');
-    return '<div class="hintline">仅列出内置歌词曲目（' + names.length + ' 首），当前显示：《' + names[idx] + '》</div>' +
-      '<div class="ltabs">' + tabs + '</div>' +
-      '<div class="lbox">' + body + '</div>' +
-      '<div class="modalBtns" style="margin-top:8px;"><button class="mini wide" data-lback="1">返回</button></div>';
-  }
-  /* 需求 12：歌词界面禁止截屏录屏 */
-  secureScreen(true);
-  function render() {
-    showModal('歌词预览', build(), function (box) {
-      box.addEventListener('click', function (ev) {
-        var t = ev.target.closest('[data-lt]');
-        if (t) { idx = parseInt(t.getAttribute('data-lt'), 10) || 0; render(); return; }
-        if (ev.target.closest('[data-lback]')) {
-          secureScreen(false);
-          if (typeof back === 'function') back(); else closeModal();
-          return;
-        }
-      });
-    });
-  }
-  render();
 }
 
 /* 成就面板：由局内右侧竖排「成就」按钮唤起 */
@@ -5288,7 +5058,7 @@ function setZone(floor) {
   if (art) art.setAttribute('data-zone', ZONE_NAME[z] || '');
 }
 
-/* 需求 12：Android 层 FLAG_SECURE 开关（仅歌词预览界面开启） */
+/* 需求 12：Android 层 FLAG_SECURE 开关（仅敏感界面开启） */
 function secureScreen(on) {
   try {
     if (window.DXSY && typeof window.DXSY.setSecure === 'function') window.DXSY.setSecure(!!on);
@@ -5446,10 +5216,9 @@ function startupSound() {
 }
 function runSplash() {
   var sp = el('splash');
-  /* 启动动画一开始就播放「强烈开场」，并锁定为整个启动与主界面阶段的唯一曲目 */
+  /* v1.8：启动动画保持纯视觉、完全无声，只预载音频，等动画结束进入主界面才起播 */
   try {
     initFileBGM();
-    startTitleBGM();
   } catch (e) {}
   if (!sp) return;
   /* 深渊光环：营造向下坠落时四周光壁向后掠过 */
@@ -5483,8 +5252,15 @@ function runSplash() {
   setTimeout(function () {
     try { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); } catch (e) {}
   }, 3200);
+  /* v1.8：启动动画放完才起播唯一的 BGM，动画期间全程静默（__splashLock 阻断所有起播路径） */
+  setTimeout(function () {
+    window.__splashLock = false;
+    try { startBGM('title'); } catch (e) {}
+  }, 2560);
 }
 function boot() {
+  /* v1.8：boot 一开始就上启动锁，保证启动动画期间任何路径都不会起播 BGM */
+  window.__splashLock = true;
   loadMeta();
   startWatchdog();
   var gb = el('hudBag'), mb2 = el('hudMenu'), pu = el('pauseBtn');

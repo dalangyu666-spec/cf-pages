@@ -14,6 +14,7 @@
   X-Content-Type-Options: nosniff
 
 # ---------------------------------------------------------------
+# v1.8：仅保留单曲《灯下深渊》bgm.mp3（已压缩至 80kbps）
 # 音频资源：一年长缓存（文件名不变则不再回源）
 # 注意：替换同名 mp3 后老用户可能仍读缓存，需强更请换新文件名
 # ---------------------------------------------------------------
@@ -22,34 +23,9 @@
   Content-Type: audio/mpeg
   Accept-Ranges: bytes
 
-/bgm2.mp3
-  Cache-Control: public, max-age=31536000, immutable
-  Content-Type: audio/mpeg
-  Accept-Ranges: bytes
-
-/bgm3.mp3
-  Cache-Control: public, max-age=31536000, immutable
-  Content-Type: audio/mpeg
-  Accept-Ranges: bytes
-
-/bgm4.mp3
-  Cache-Control: public, max-age=31536000, immutable
-  Content-Type: audio/mpeg
-  Accept-Ranges: bytes
-
-/bgm5.mp3
-  Cache-Control: public, max-age=31536000, immutable
-  Content-Type: audio/mpeg
-  Accept-Ranges: bytes
-
 # ---------------------------------------------------------------
 # 说明：Cloudflare Pages 的 _headers 采用"首个匹配规则生效"，
-# 因此逐文件列出最稳妥。若新增 bgm6.mp3，请照上方格式补一条：
-#
-# /bgm6.mp3
-#   Cache-Control: public, max-age=31536000, immutable
-#   Content-Type: audio/mpeg
-#   Accept-Ranges: bytes
+# 因此逐文件列出最稳妥。v1.8 起仅一曲，无需再补其他音频条目。
 # ---------------------------------------------------------------
 
 # ---------------------------------------------------------------

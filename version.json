@@ -1,15 +1,17 @@
 {
-  "versionCode": 9,
-  "versionName": "1.7",
+  "versionCode": 10,
+  "versionName": "1.8",
   "apkUrl": "https://www.dalangyu.top/apk/dxsy.apk",
-  "size": 14308502,
-  "sha256": "70F0C17742498C62D1B7B8467F06001A553CBC77AECACF9EA8018B997AC9EA5D",
+  "size": 2630562,
+  "sha256": "84D3A0BB8C765E9FBEF26AAD5413862532A23A051081C3830B5E63F80F0BDF8C",
   "minSdkVersion": 21,
-  "publishedAt": "2026-12-07",
+  "publishedAt": "2026-12-08",
   "force": false,
   "notes": [
-    "新增应用内检查更新：启动后自动检测新版本",
-    "发现新版本可一键下载并调起系统安装，覆盖安装不丢存档",
-    "保留离线 assets 直连加载，断网仍可正常开局"
+    "背景音乐精简为单曲《灯下深渊》，全局循环，不再随场景切换",
+    "音频体积压缩约 37%，APK 从 13.6MB 降至 2.5MB",
+    "移除开场曲与通关曲：启动动画保持静默，通关结算不再播放音乐",
+    "移除歌词预览入口，主界面灯语改为无边框小字，删除多余主界面文案",
+    "重写「关于本游戏」说明"
   ]
 }
