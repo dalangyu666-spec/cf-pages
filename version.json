@@ -1,0 +1,15 @@
+{
+  "versionCode": 9,
+  "versionName": "1.7",
+  "apkUrl": "https://www.dalangyu.top/apk/dxsy.apk",
+  "size": 14308502,
+  "sha256": "70F0C17742498C62D1B7B8467F06001A553CBC77AECACF9EA8018B997AC9EA5D",
+  "minSdkVersion": 21,
+  "publishedAt": "2026-12-07",
+  "force": false,
+  "notes": [
+    "新增应用内检查更新：启动后自动检测新版本",
+    "发现新版本可一键下载并调起系统安装，覆盖安装不丢存档",
+    "保留离线 assets 直连加载，断网仍可正常开局"
+  ]
+}
