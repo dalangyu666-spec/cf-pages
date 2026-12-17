@@ -16,7 +16,7 @@ AIGC:
 - 线上地址：`https://www.dalangyu.top`
 - 默认域名：`https://cf-pages-9is.pages.dev`
 - 仓库：`https://github.com/dalangyu666-spec/cf-pages`（分支 `main`）
-- 当前版本：**v2.0**（versionCode `12` / versionName `2.0`，发布于 2026-12-18）
+- 当前版本：**v2.1**（versionCode `13` / versionName `2.1`，发布于 2026-12-18）
 
 ## 目录结构
 
@@ -32,19 +32,27 @@ cf-pages/                          ← git 仓库根
 └── 灯下深渊 发布与更新教程.md      # 完整教程：发版、验证、排错
 ```
 
-## 文件清单（v2.0 实测）
+## 文件清单（v2.1 实测）
 
 | 文件 | 说明 | 大小 | SHA256 |
 | --- | --- | --- | --- |
-| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,230,432 字节 | `283A42CB608F7CC58F0BEAB2DEB156547E16E6EA3499109787E3ABEB9F844122` |
+| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,236,989 字节 | `F100F6AEEB6029ABA63DE2B8544703BAF21251AB43954E83D8104DB05C245018` |
 | `bgm.mp3` | 唯一 BGM《灯下深渊》，80 kbps，全局单曲循环 | 2,646,870 字节 | `FA4A94DC0736F3EBAB56A7872354CEB7AB666D08665D7AE91BDAB5F98813922B` |
-| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 1,450 字节 | `65935D392A1D2A0E3E7F96D0C6DDFCC61B26A825AFF4F40090E993E2812F3210` |
-| `apk/dxsy.apk` | 安卓安装包（v2.0 = versionCode 12） | 3,314,594 字节 | `FF9F4CF5B372124B21C19C101415FF0A1B1B5E298BBE743C712D76600FDCE50D` |
+| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 1,014 字节 | `5BE5A11EFA1B880C40DE9F7B12DE5DB69B6793D479486C8173A11B84BB950229` |
+| `apk/dxsy.apk` | 安卓安装包（v2.1 = versionCode 13） | 3,642,778 字节 | `982E7333C1087DDFC0CEBDE4953EC7EC622B3FCC40A42E2101B084B2E14CEDD6` |
 | `_headers` | Cloudflare Pages 响应头与缓存策略 | 2,130 字节 | `5E494406D77C3265E9820FC2E60C176FCD0EB3A9BAE40C18B54B5F5A95EAADBB` |
 
 > `index.html` 由开发机 `src\build_html.py` 生成，与 `output\灯下深渊.html`、`src\index.html` 三处字节一致；本表 hash 可用于快速核对线上文件是否被 CDN 篡改或缓存。
 
-## v2.0 更新亮点
+## v2.1 更新亮点
+
+- **线路选择重做**：岔路口改为三扇竖向路线门「拾荒线 / 血路线 / 暗渠」+ 底部「靠墙直行」条，只保留路名与方位，不再堆效果说明
+- **战斗界面紧凑重做**：第一行「攻击 / 防御 / 物品 / 逃跑」，第二行并排三技能（带灯火消耗 / 冷却标签），操作区不再占满下半屏
+- **日志显示改进**：进入局内、选项弹出、战斗回合刷新后自动滚到最新一条；玩家主动上翻查看旧日志时暂停自动跟随
+- **安卓启动图标重绘**：悬灯铜灯徽记，补齐各密度传统图标与自适应图标前景
+- 新增 `?demo=route` 调试参数，方便直接预览岔路口界面
+
+## v2.0 更新亮点（历史）
 
 **视觉全面重做**：
 - 移除全部旧 SVG 手绘线稿（主界面、探索、战斗、功能面板），改用专属场景插画
@@ -76,7 +84,7 @@ cf-pages/                          ← git 仓库根
 ## 约束与限制
 
 - `index.html` 以相对文件名引用 `bgm.mp3`，两者必须同级；主文件必须叫 `index.html`（全小写，中文名会 404）
-- Cloudflare Pages 单文件上限 25 MiB（当前最大 `apk/dxsy.apk` 2.9 MiB、`bgm.mp3` 2.5 MiB，安全）
+- Cloudflare Pages 单文件上限 25 MiB（当前最大 `apk/dxsy.apk` 3.5 MiB、`bgm.mp3` 2.5 MiB，安全）
 - `index.html`、`/`、`version.json` 均为 `no-cache`；`bgm.mp3` 为一年长缓存（替换同名音频老用户可能读缓存，需强更改文件名）
 - 签名必须沿用 `apk\keystore\dengxia.keystore`（证书 SHA-256 `c25b68e4…d269acdec06`），签名不一致会导致覆盖安装失败
 - 根域 `dalangyu.top` 未备案，对外统一使用 `www.dalangyu.top`
