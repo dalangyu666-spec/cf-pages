@@ -2,21 +2,22 @@
 AIGC:
     Label: "1"
     ContentProducer: 001191440300708461136T1XGW3
-    ProduceID: fd8f695af6129eb231accbeffed4c292_1d19a967f24311f1837252540072b1e8
-    ReservedCode1: rV3cWeiScuyXUwcuAziF6HvxxhpEydeDMaRCkEBDtwWs9jd5b9caYMqbDkKbU2FVM7GqW15FswtQYePHcb/x0xp5zYunNUj1PsiCBzPTL5kdAJo1afMAwRRl0rifbhkNRTryndwJAkyeIFTn6AgmSgVJhVqCHfErW46SlSvNRara4t09NkKFeR9y1NA=
+    ProduceID: fd8f695af6129eb231accbeffed4c292_ac55bfbef30511f189f7525400f8a581
+    ReservedCode1: ss1wFTc2xSEvnJEHWY8uXsiqwmsarYsHki0j/sGRr+Aa6RWyt21PlIldR20DpwexKX5LlJdsAGlLhOuGIQG4EygTnGiw+0YcH0NisMLLyKK8OowfBE93Jd9BfGbEGByem+z4HGbho14NHHXvcxGApZbKP1kVficcw/yjlGiFmI993/Jw8muu2eBBCXA=
     ContentPropagator: 001191440300708461136T1XGW3
-    PropagateID: fd8f695af6129eb231accbeffed4c292_1d19a967f24311f1837252540072b1e8
-    ReservedCode2: rV3cWeiScuyXUwcuAziF6HvxxhpEydeDMaRCkEBDtwWs9jd5b9caYMqbDkKbU2FVM7GqW15FswtQYePHcb/x0xp5zYunNUj1PsiCBzPTL5kdAJo1afMAwRRl0rifbhkNRTryndwJAkyeIFTn6AgmSgVJhVqCHfErW46SlSvNRara4t09NkKFeR9y1NA=
+    PropagateID: fd8f695af6129eb231accbeffed4c292_ac55bfbef30511f189f7525400f8a581
+    ReservedCode2: ss1wFTc2xSEvnJEHWY8uXsiqwmsarYsHki0j/sGRr+Aa6RWyt21PlIldR20DpwexKX5LlJdsAGlLhOuGIQG4EygTnGiw+0YcH0NisMLLyKK8OowfBE93Jd9BfGbEGByem+z4HGbho14NHHXvcxGApZbKP1kVficcw/yjlGiFmI993/Jw8muu2eBBCXA=
 ---
+
+
 
 # 灯下深渊 · 静态站点与发布仓库
 
 本仓库同时承担两件事：**网页版（Cloudflare Pages 静态站点）** 与 **安卓应用内更新的分发源（version.json + APK）**。纯静态资源，无构建步骤、无 Node 环境。
 
-- 线上地址：`https://www.dalangyu.top`（自定义子域，CNAME → `cf-pages-9is.pages.dev`）
+- 线上地址：`https://www.dalangyu.top`
 - 默认域名：`https://cf-pages-9is.pages.dev`
 - 仓库：`https://github.com/dalangyu666-spec/cf-pages`（分支 `main`）
-- 根域 `dalangyu.top` 因未备案暂不可用（DNSPod 不允许未备案域名配置 URL 转发）
 - 当前版本：`v1.8`（versionCode `10` / versionName `1.8`）
 
 ## 目录结构
@@ -64,3 +65,4 @@ cf-pages/
 
 - 完整发布与更新教程：[灯下深渊 发布与更新教程.md](<灯下深渊 发布与更新教程.md>)
 *（内容由AI生成，仅供参考）*
+
