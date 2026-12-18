@@ -1487,11 +1487,9 @@ body{
   grid-template-columns:none !important;overflow:visible !important;border-radius:0;
 }
 #actions > .actPanel{
-  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch;
-  margin:0 9px 6px;padding:9px;border-radius:20px;
-  border:1px solid rgba(214,170,92,.16);
-  background:linear-gradient(170deg,rgba(22,18,14,.94),rgba(9,8,7,.97));
-  box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,226,170,.06);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch;align-content:start;
+  margin:0 9px 6px;padding:4px 0 0;border-radius:0;
+  border:none;background:transparent;box-shadow:none;
   max-height:calc(var(--actH) - 6px);overflow-y:auto;scrollbar-width:none;
 }
 #actions > .actPanel::-webkit-scrollbar{display:none;}
@@ -1499,23 +1497,25 @@ body{
 /* 通用选项（事件 / 休整 / 准备 / 续玩等）：两列圆角卡片，主选项金边琥珀渐变 */
 #actions:not(.route):not(.combat) > .actPanel .choice{
   position:relative;overflow:hidden;
-  min-height:64px;padding:12px 14px;border-radius:16px;
-  border:1.5px solid rgba(124,104,72,.30);
-  background:linear-gradient(155deg,rgba(38,32,26,.95),rgba(19,16,13,.98));
-  box-shadow:inset 0 1px 0 rgba(255,235,200,.05),0 2px 8px rgba(0,0,0,.4);
-  font-size:16.5px;line-height:1.3;letter-spacing:.03em;color:#d8cbb2;font-weight:400;
+  min-height:54px;padding:8px 12px;border-radius:14px;
+  border:1.5px solid rgba(186,158,106,.36);
+  background:linear-gradient(155deg,rgba(26,21,16,.50),rgba(10,9,8,.62));
+  box-shadow:inset 0 1px 0 rgba(255,235,200,.06),0 2px 10px rgba(0,0,0,.28);
+  font-size:15.5px;line-height:1.3;letter-spacing:.03em;color:#e2d4b9;font-weight:400;
+  text-shadow:0 1px 3px rgba(0,0,0,.85);
   justify-content:center;
 }
 #actions:not(.route):not(.combat) > .actPanel .choice .sub{
-  display:block;font-size:11px;line-height:1.4;color:#93846b;margin-top:3px;letter-spacing:.02em;
+  display:block;font-size:10.5px;line-height:1.35;color:#b1a287;margin-top:2px;letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,0,0,.9);
 }
 #actions:not(.route):not(.combat) > .actPanel .choice.pri{
-  border-color:rgba(236,197,124,.62);
-  background:linear-gradient(135deg,rgba(96,74,32,.74),rgba(47,37,23,.92) 56%,rgba(30,25,18,.97));
-  color:#f7e7c0;
-  box-shadow:inset 0 0 26px rgba(240,196,110,.10),0 2px 10px rgba(0,0,0,.42);
+  border-color:rgba(244,208,138,.76);
+  background:linear-gradient(135deg,rgba(105,80,34,.62),rgba(49,38,23,.72) 56%,rgba(24,19,14,.78));
+  color:#ffe9bc;
+  box-shadow:inset 0 0 26px rgba(240,196,110,.12),0 2px 10px rgba(0,0,0,.28);
 }
-#actions:not(.route):not(.combat) > .actPanel .choice.pri .sub{color:#d6b77c;}
+#actions:not(.route):not(.combat) > .actPanel .choice.pri .sub{color:#e8c98e;}
 #actions:not(.route):not(.combat) > .actPanel .choice.pri:before{
   content:"";position:absolute;left:0;right:0;top:0;height:1px;
   background:linear-gradient(90deg,rgba(255,228,170,0),rgba(255,228,170,.5),rgba(255,228,170,0));
@@ -1528,21 +1528,18 @@ body{
 
 /* 岔路口与战斗：面板样式移到内层 .actPanel，保持原网格 */
 #actions.route > .actPanel{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:9px;border-radius:18px;
-  border:1px solid var(--hx-line);
-  background:linear-gradient(168deg,rgba(24,19,14,.94),rgba(11,9,7,.97));
-  box-shadow:var(--hx-shadow),var(--hx-glow);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 0;border-radius:0;
+  border:none;background:transparent;box-shadow:none;
   max-height:calc(var(--actH) - 6px);overflow-y:auto;scrollbar-width:none;
 }
 #actions.route > .actPanel::-webkit-scrollbar{display:none;}
 #actions.combat > .actPanel{
-  display:grid;grid-template-columns:repeat(12,1fr);gap:6px;padding:8px;border-radius:18px;
-  border:1px solid var(--hx-line);
-  background:linear-gradient(168deg,rgba(24,19,14,.94),rgba(11,9,7,.97));
-  box-shadow:var(--hx-shadow),var(--hx-glow);
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:4px 0 0;border-radius:0;
+  border:none;background:transparent;box-shadow:none;
   max-height:calc(var(--actH) - 6px);overflow-y:auto;scrollbar-width:none;
 }
 #actions.combat > .actPanel::-webkit-scrollbar{display:none;}
+#actions > .actPanel .choice{min-width:0;}
 #actions.combat > .actPanel .choice.cb-skill{grid-column:span 4 !important;}
 
 /* 主界面副按钮行（仅菜单时单列居中） */
@@ -1574,13 +1571,13 @@ body{
 #screenGame.bg-explore #zoneArt{filter:saturate(1.02) brightness(.96) !important;}
 #screenGame.bg-explore>i.zoneScrim{
   background:
-    linear-gradient(180deg,rgba(4,3,2,.48) 0%,rgba(4,3,2,.08) 16%,rgba(4,3,2,.10) 48%,rgba(4,3,2,.40) 76%,rgba(3,2,2,.70) 100%),
-    radial-gradient(ellipse 86% 40% at 50% 104%,rgba(3,2,2,.62),rgba(3,2,2,0) 72%) !important;
+    linear-gradient(180deg,rgba(4,3,2,.42) 0%,rgba(4,3,2,.04) 18%,rgba(4,3,2,.05) 60%,rgba(4,3,2,.12) 88%,rgba(3,2,2,.22) 100%),
+    radial-gradient(ellipse 86% 34% at 50% 105%,rgba(3,2,2,.30),rgba(3,2,2,0) 74%) !important;
 }
 
 @media (max-width:360px){
-  #actions:not(.route):not(.combat) > .actPanel{gap:7px;padding:8px;}
-  #actions:not(.route):not(.combat) > .actPanel .choice{min-height:58px;padding:10px 11px;font-size:15px;border-radius:14px;}
+  #actions:not(.route):not(.combat) > .actPanel{gap:6px;padding:3px 0 0;}
+  #actions:not(.route):not(.combat) > .actPanel .choice{min-height:50px;padding:6px 9px;font-size:14.5px;border-radius:12px;}
   #actions.route > .actPanel .choice{min-height:104px;}
 }
 
@@ -1734,7 +1731,7 @@ body{
    灯下深渊 v1.2
    单文件 HTML5 · 离线可运行 · 程序化 BGM / 音效
    ========================================================= */
-var VERSION = '2.3';
+var VERSION = '2.4';
 var FINAL_FLOOR = 50;   /* v1.5：深渊体量由 10 层扩展到 50 层 */
 
 /* ---------------- 基础工具 ---------------- */
@@ -3354,7 +3351,11 @@ function migrateLegacyRun() {
 }
 function saveRun() {
   if (!G) return;
-  if (G.over) { try { localStorage.removeItem(slotKey(curSlot)); } catch (e) {} return; }
+  if (G.over) {
+    var k = slotKey(curSlot);
+    try { localStorage.removeItem(k); localStorage.removeItem(k + '_bak'); localStorage.removeItem(k + '_cp'); } catch (e) {}
+    return;
+  }
   try {
     G.slot = curSlot;
     G.savedAt = Date.now();
@@ -3363,7 +3364,23 @@ function saveRun() {
     if (typeof _dxsySaveHook === 'function') _dxsySaveHook();  /* v1.9 存档校验与备份 */
   } catch (e) {}
 }
-function clearRun(n) { try { localStorage.removeItem(slotKey(n === undefined ? curSlot : n)); } catch (e) {} }
+/* v2.4：每 3 个节点写一次静默检查点，作为主存档与影子备份之外的第三重保险 */
+function checkpointRun() {
+  if (!G || G.over) return false;
+  try {
+    saveRun();
+    var key = slotKey(curSlot);
+    var raw = localStorage.getItem(key);
+    if (!raw) return false;
+    localStorage.setItem(key + '_cp', raw);
+    G.stats.lastCp = { floor: G.floor, node: G.node, at: Date.now() };
+    return true;
+  } catch (e) { return false; }
+}
+function clearRun(n) {
+  var k = slotKey(n === undefined ? curSlot : n);
+  try { localStorage.removeItem(k); localStorage.removeItem(k + '_bak'); localStorage.removeItem(k + '_cp'); } catch (e) {}
+}
 
 /* ---------------- 局内状态 ---------------- */
 function newRun(clsKey, diffKey) {
@@ -3738,7 +3755,7 @@ function nextNode() {
   G.stats.steps++;
   if (typeof _dxsyNodeHook === 'function') _dxsyNodeHook();  /* v1.9 隐藏事件注入 */
   if (!stepTick()) return;
-  saveRun();
+  if (G.stats.steps % 3 === 0) checkpointRun(); else saveRun();
   if (G.node > G.nodes) { return floorBoss(); }
   /* 层内节奏：约 30% / 66% 处必出岔路口，55% 处保底一次休整 */
   var type;
@@ -4501,6 +4518,13 @@ function applyKeepScroll() {
     __modalScrollKeep = 0;
   }
 }
+/* v2.4：购买后只更新那一行的持有数，不重绘弹窗，滚动位置自然保持不变 */
+function refreshShopRow(id) {
+  var row = document.querySelector('[data-shop="' + id + '"]');
+  if (!row || !ITEMS[id]) return;
+  var rd = row.querySelector('.rd');
+  if (rd) rd.textContent = ITEMS[id].d + '　持有 ' + itemCount(id);
+}
 
 /* ---------------- 商店 ---------------- */
 function doShop() {
@@ -4533,14 +4557,13 @@ function openShopModal(stock) {
         if (bagFull()) { toast('背包已满'); return; }
         G.ash -= price; addItem(id);
         log('你买下 ' + ITEMS[id].n + '（-' + price + ' 余烬）', 'dim');
-        sfx('coin'); renderHUD();
-        shopKeepScroll(); openShopModal(stock); return;
+        sfx('coin'); renderHUD(); refreshShopRow(id); return;
       }
       var s = ev.target.closest('[data-sell]');
       if (s) {
         if (G.lamp < 2) { toast('灯火不够'); return; }
         G.lamp -= 2; G.ash += 6; log('你卖了一点灯火。', 'dim'); sfx('coin'); renderHUD();
-        shopKeepScroll(); openShopModal(stock); return;
+        return;
       }
     });
   }, { keepScroll: true, onClose: function () { if (G && !G.over && G.mode === 'event') afterNode(); } });
@@ -6102,11 +6125,14 @@ function showPauseMenu() {
 
 /* v2.3：安卓手势返回——游戏内先弹暂停菜单，再按一次保存并离局，不再在菜单间来回跳 */
 function saveAndQuitToCamp() {
-  try { if (G) saveRun(); } catch (e) {}
+  var saved = false;
+  try { if (G) { saveRun(); saved = true; } } catch (e) {}
   try { secureScreen(false); } catch (e) {}
   G = null;
+  pauseModalOn = false;
   closeModal();
   toCamp();
+  if (saved) toast('已保存进度');
 }
 function gameBack() {
   var m = el('modal');
@@ -6208,6 +6234,20 @@ function loadRunSafe(n) {
     return { ok: false, data: null, corrupt: true };
   }
 }
+/* v2.4：从每 3 节点一次的静默检查点恢复 */
+function restoreCheckpoint(n) {
+  var key = slotKey(n) + '_cp';
+  try {
+    var raw = localStorage.getItem(key);
+    if (!raw) return false;
+    var obj = JSON.parse(raw);
+    delete obj[SAVE_SIG];
+    if (typeof migrateRunData === 'function') migrateRunData(obj);
+    obj[SAVE_SIG] = _fnv1a(JSON.stringify(obj));
+    localStorage.setItem(slotKey(n), JSON.stringify(obj));
+    return true;
+  } catch (e) { return false; }
+}
 /* 从影子槽恢复 */
 function restoreRunBackup(n) {
   var key = slotKey(n) + '_bak';
@@ -6229,24 +6269,29 @@ loadRunSlot = function (n) {
   var r = loadRunSafe(n);
   if (r.ok) return r.data;
   if (r.corrupt) {
-    var canRestore = false;
+    var canRestore = false, canCp = false;
     try { canRestore = !!localStorage.getItem(slotKey(n) + '_bak'); } catch (e) {}
-    showSaveCorrupt(n, canRestore);
+    try { canCp = !!localStorage.getItem(slotKey(n) + '_cp'); } catch (e) {}
+    showSaveCorrupt(n, canRestore, canCp);
   }
   return null;
 };
-function showSaveCorrupt(n, canRestore) {
+function showSaveCorrupt(n, canRestore, canCp) {
   try {
     var html = '<div class="aboutP">第 ' + n + ' 号存档读取失败：数据可能已损坏或被外部修改。<br>' +
       '游戏没有覆盖它。' + (canRestore ? '系统保留了一份自动备份，可尝试恢复。' : '未找到可用的自动备份。') + '</div>';
     var btns = '<div class="modalBtns" style="margin-top:10px;">';
     if (canRestore) btns += '<button class="mini" data-restore="1">从备份恢复</button>';
+    if (canCp) btns += '<button class="mini" data-checkpoint="1">从检查点恢复</button>';
     btns += '<button class="mini" data-discard="1">放弃该存档</button></div>';
     showModal('存档异常', html + btns, function (box) {
       box.addEventListener('click', function (ev) {
         if (ev.target.closest('[data-restore]')) {
           if (restoreRunBackup(n)) { closeModal(); toast('已从备份恢复，请重新读取'); }
           else toast('备份也已损坏，无法恢复');
+        } else if (ev.target.closest('[data-checkpoint]')) {
+          if (restoreCheckpoint(n)) { closeModal(); toast('已从检查点恢复，请重新读取'); }
+          else toast('检查点不可用');
         } else if (ev.target.closest('[data-discard]')) {
           try { localStorage.removeItem(slotKey(n)); localStorage.removeItem(slotKey(n) + '_bak'); } catch (e) {}
           closeModal(); toast('已清除损坏存档');
