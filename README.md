@@ -16,7 +16,7 @@ AIGC:
 - 线上地址：`https://www.dalangyu.top`
 - 默认域名：`https://cf-pages-9is.pages.dev`
 - 仓库：`https://github.com/dalangyu666-spec/cf-pages`（分支 `main`）
-- 当前版本：**v2.2**（versionCode `14` / versionName `2.2`，发布于 2026-12-18）
+- 当前版本：**v2.3**（versionCode `15` / versionName `2.3`，发布于 2026-12-18）
 
 ## 目录结构
 
@@ -32,19 +32,26 @@ cf-pages/                          ← git 仓库根
 └── 灯下深渊 发布与更新教程.md      # 完整教程：发版、验证、排错
 ```
 
-## 文件清单（v2.2 实测）
+## 文件清单（v2.3 实测）
 
 | 文件 | 说明 | 大小 | SHA256 |
 | --- | --- | --- | --- |
-| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,251,124 字节 | `03D230C15B5350D93E0137F36239413052FB2B210E9A0B1FC9A0F2C9FA418992` |
+| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,255,594 字节 | `0B332562655C74A311606E5D885A84DD56F6D911812D7492FF4AD9277B8732C9` |
 | `bgm.mp3` | 唯一 BGM《灯下深渊》，80 kbps，全局单曲循环 | 2,646,870 字节 | `FA4A94DC0736F3EBAB56A7872354CEB7AB666D08665D7AE91BDAB5F98813922B` |
-| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 1,178 字节 | `E15899EB66FC9D444E48C0AEE2C49A41D919865AA7B689D1EB8CBD749567A890` |
-| `apk/dxsy.apk` | 安卓安装包（v2.2 = versionCode 14） | 3,646,874 字节 | `685C21B993CB4EE70FC9F9F400CA4F8F14118EE21E09EB077EB031CC94844EA3` |
+| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 981 字节 | `D197875010FE628D43D692629D5BFE4E2CD0DE6DB7E67B2731F6B0151666CCCC` |
+| `apk/dxsy.apk` | 安卓安装包（v2.3 = versionCode 15） | 3,650,970 字节 | `4F833CD84C2F719C337C123D2E02D36A35E8C174B9DABFAA436DD2F233EE861F` |
 | `_headers` | Cloudflare Pages 响应头与缓存策略 | 2,130 字节 | `5E494406D77C3265E9820FC2E60C176FCD0EB3A9BAE40C18B54B5F5A95EAADBB` |
 
 > `index.html` 由开发机 `src\build_html.py` 生成，与 `output\灯下深渊.html`、`src\index.html` 三处字节一致；本表 hash 可用于快速核对线上文件是否被 CDN 篡改或缓存。
 
-## v2.2 更新亮点
+## v2.3 更新亮点
+
+- **旧存档修正**：读档时把残留的 `food / water / meat / tea` 自动迁移成绷带、镇静剂等可用消耗品，背包不再显示无法使用的旧物品
+- **背景透出**：探索、读档与准备界面减少暗色遮罩，场景插画清晰可见，文字仍保持可读
+- **返回逻辑**：游戏内手势返回先弹暂停菜单，再按一次自动存档并离局，不用在菜单间反复跳
+- **切后台自动保存**：被划到后台或页面隐藏时立即落盘，避免存档不是最新或漏存
+
+## v2.2 更新亮点（历史）
 
 - **主界面合一**：有存档时主按钮为「继续游戏」直接续玩，下方一行「开始新游戏 / 游戏菜单」；无存档时主按钮为「开始游戏」直接进入难度选择，不再先跳存档槽
 - **选项界面重排**：事件、休整、准备、资源、试炼等通用选项统一为两列圆角卡片，主选项金边高亮；战斗与路线面板样式移入内层容器

@@ -1569,6 +1569,15 @@ body{
 .line.lamp{color:#ffd37d;text-shadow:0 0 10px rgba(240,180,70,.30);}
 .line.san{color:#8ec8e0;}
 
+/* v2.3：探索/准备/读档区不再被暗层盖住，场景背景透出（战斗与层主保持原压暗） */
+#logwrap{background:transparent !important;}
+#screenGame.bg-explore #zoneArt{filter:saturate(1.02) brightness(.96) !important;}
+#screenGame.bg-explore>i.zoneScrim{
+  background:
+    linear-gradient(180deg,rgba(4,3,2,.48) 0%,rgba(4,3,2,.08) 16%,rgba(4,3,2,.10) 48%,rgba(4,3,2,.40) 76%,rgba(3,2,2,.70) 100%),
+    radial-gradient(ellipse 86% 40% at 50% 104%,rgba(3,2,2,.62),rgba(3,2,2,0) 72%) !important;
+}
+
 @media (max-width:360px){
   #actions:not(.route):not(.combat) > .actPanel{gap:7px;padding:8px;}
   #actions:not(.route):not(.combat) > .actPanel .choice{min-height:58px;padding:10px 11px;font-size:15px;border-radius:14px;}
@@ -1725,7 +1734,7 @@ body{
    灯下深渊 v1.2
    单文件 HTML5 · 离线可运行 · 程序化 BGM / 音效
    ========================================================= */
-var VERSION = '2.2';
+var VERSION = '2.3';
 var FINAL_FLOOR = 50;   /* v1.5：深渊体量由 10 层扩展到 50 层 */
 
 /* ---------------- 基础工具 ---------------- */
@@ -3198,6 +3207,8 @@ function loadMeta() {
       for (var k in d) if (!(k in m)) m[k] = d[k];
       if (!m.daily) m.daily = d.daily;
       if (!m.stash) m.stash = d.stash;
+      if (!m.stash.items) m.stash.items = {};
+      migrateItemMap(m.stash.items);
       if (!m.up) m.up = {};
       if (!m.audio) m.audio = d.audio;
       /* 成就系统存档兼容：旧档无 ach 字段时补齐并回填已达成的成就 */
@@ -3280,8 +3291,56 @@ function slotInfo(n) {
 }
 function slotList() { var a = []; for (var i = 1; i <= SLOT_N; i++) a.push(slotInfo(i)); return a; }
 function hasRunSave(n) { return !!slotRaw(n === undefined ? curSlot : n); }
-function loadRunSlot(n) {
-  try { var raw = slotRaw(n); if (!raw) return null; return JSON.parse(raw); } catch (e) { return null; }
+function loadRunSlot(n, keepRaw) {
+  try {
+    var raw = slotRaw(n); if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!keepRaw && typeof d === 'object' && d) {
+      if (migrateRunData(d)) {
+        try { localStorage.setItem(slotKey(n), JSON.stringify(d)); } catch (e) {}
+      }
+    }
+    return d;
+  } catch (e) { return null; }
+}
+/* v2.3：移除吃喝系统后，旧存档里的 food/water/meat/tea/bread 迁移为仍然可用的消耗品 */
+var OLD_ITEM_MAP = {
+  food: 'bandage', meat: 'tonic', bread: 'bandage',
+  water: 'sedative', tea: 'incense'
+};
+function migrateItemBag(bag) {
+  if (!bag || typeof bag !== 'object') return false;
+  var changed = false;
+  for (var k in OLD_ITEM_MAP) {
+    var n = bag[k];
+    if (typeof n === 'number' && n > 0) {
+      bag[OLD_ITEM_MAP[k]] = (bag[OLD_ITEM_MAP[k]] || 0) + n;
+      delete bag[k];
+      changed = true;
+    } else if (k in bag) { delete bag[k]; changed = true; }
+  }
+  for (var key in bag) {
+    if (key.indexOf('__gear_') === 0) continue;
+    if (typeof ITEMS === 'undefined' || !ITEMS[key]) { delete bag[key]; changed = true; }
+  }
+  return changed;
+}
+function migrateItemMap(items) { return migrateItemBag(items); }
+function migrateRunData(run) {
+  if (!run || typeof run !== 'object') return false;
+  var changed = false;
+  if (migrateItemBag(run.bag)) changed = true;
+  /* 更早的版本用数值记录吃喝资源，折算成灯油与镇静剂 */
+  if (typeof run.food === 'number' && run.food > 0) {
+    run.bag.oil = (run.bag.oil || 0) + Math.max(1, Math.ceil(run.food / 25)); changed = true;
+  }
+  if (typeof run.water === 'number' && run.water > 0) {
+    run.bag.sedative = (run.bag.sedative || 0) + Math.max(1, Math.ceil(run.water / 25)); changed = true;
+  }
+  if ('food' in run) { delete run.food; changed = true; }
+  if ('water' in run) { delete run.water; changed = true; }
+  if ('pactHunger' in run) { delete run.pactHunger; changed = true; }
+  return changed;
 }
 /* 老存档迁移：旧单存档并到 1 号槽 */
 function migrateLegacyRun() {
@@ -4898,9 +4957,11 @@ function openStatusPanel() {
 /* ---------------- 弹窗 ---------------- */
 var modalCb = null;
 var modalOnClose = null;   /* v1.5：点击窗口外关闭后的收尾回调（如摊贩/灯匠事件继续推进） */
+var pauseModalOn = false;  /* v2.3：当前弹窗是否为游戏暂停菜单（返回键据此保存并退出） */
 function showModal(title, html, cb, opt) {
   var m = el('modal'), box = el('modalBox');
   if (!m || !box) return;
+  pauseModalOn = false;
   /* 需求 7：去掉右上角关闭叉号，改为点击窗口外区域关闭，并在标题下给出关闭提示 */
   box.innerHTML = '<div class="mTitle">' + title +
     '<span class="mHint">点击窗口外区域自动关闭</span></div>' +
@@ -4931,6 +4992,7 @@ function closeModal() {
   if (b) { b.innerHTML = ''; b.scrollTop = 0; }
   modalCb = null;
   modalOnClose = null;
+  pauseModalOn = false;
 }
 
 /* v2.0：面板统一「返回」页脚。从菜单进入的面板传入 back（返回菜单），其余直接关闭面板。 */
@@ -4972,8 +5034,10 @@ function openBag(inCombat) {
     var cards = '';
     for (var k in G.bag) {
       if (k.indexOf('__gear_') === 0) continue;
-      any = true;
       var it = ITEMS[k];
+      /* v2.3：已移除的吃喝道具不再渲染成无法使用的按钮 */
+      if (!it) continue;
+      any = true;
       /* v1.6：消耗品恢复 v1.4 样式——名称与数量同行、效果单独一行，不再拼接省略号 */
       cards += '<div class="hcard">' +
         '<div class="hcn">' + (it ? it.n : k) +
@@ -5993,6 +6057,8 @@ function boot() {
     else if (/demo=prep&/.test(q + '&')) setTimeout(function () { startRun('keeper'); G.preparing = true; showGameScreen(); prepStage(); }, 200);
     else if (/demo=ach&/.test(q + '&')) setTimeout(function () { openAchPanel(); }, 200);
     else if (/demo=save&/.test(q + '&')) setTimeout(function () { startRun('keeper'); G.floor = 4; G.node = 2; saveRun(); G = null; showTitle(); renderCamp(); var m = meta; m.bestFloor = Math.max(m.bestFloor || 1, 9); m.wins = m.wins || 1; saveMeta(); }, 200);
+    else if (/demo=resume&/.test(q + '&')) setTimeout(function () { startRun('keeper'); G.preparing = false; G.floor = 3; G.node = 1; G.bag.food = 3; G.bag.water = 2; saveRun(); G = null; resumeRun(1); }, 200);
+    else if (/demo=legacybag&/.test(q + '&')) setTimeout(function () { startRun('keeper'); G.preparing = false; G.floor = 3; G.node = 1; G.bag.food = 3; G.bag.water = 2; saveRun(); G = null; resumeRun(1); openBag(false); }, 200);
   } catch (e) {}
 }
 
@@ -6026,13 +6092,45 @@ function showPauseMenu() {
       if (ev.target.closest('[data-resume]')) { sfx('click'); closeModal(); return; }
       if (ev.target.closest('[data-quit]')) {
         /* 需求 6：离开前落盘 BGM 曲目与播放进度，供「继续游戏」续播 */
-        try { if (G) saveRun(); } catch (e) {}
-        secureScreen(false);
-        closeModal(); toCamp();
+        sfx('click');
+        saveAndQuitToCamp();
       }
     });
   });
+  pauseModalOn = true;
 }
+
+/* v2.3：安卓手势返回——游戏内先弹暂停菜单，再按一次保存并离局，不再在菜单间来回跳 */
+function saveAndQuitToCamp() {
+  try { if (G) saveRun(); } catch (e) {}
+  try { secureScreen(false); } catch (e) {}
+  G = null;
+  closeModal();
+  toCamp();
+}
+function gameBack() {
+  var m = el('modal');
+  if (m && m.classList.contains('on')) {
+    if (pauseModalOn) { saveAndQuitToCamp(); return 'quit'; }
+    closeModal();
+    return 'closed';
+  }
+  if (G) { showPauseMenu(); return 'pause'; }
+  return 'camp';
+}
+
+/* v2.3：划后台 / 页面隐藏时自动落盘，避免手误导致存档不是最新或漏存 */
+function autoSaveOnHide() {
+  if (typeof G !== 'undefined' && G && !G.over) {
+    try { saveRun(); } catch (e) {}
+  }
+}
+try {
+  document.addEventListener('visibilitychange', function () { if (document.hidden) autoSaveOnHide(); });
+  window.addEventListener('pagehide', autoSaveOnHide);
+  window.addEventListener('beforeunload', autoSaveOnHide);
+} catch (e) {}
+
 /* ---------------- 错误提示（便于真机定位问题） ---------------- */
 var errTimer = null;
 function showErr(msg) {
@@ -6100,6 +6198,11 @@ function loadRunSafe(n) {
     delete obj[SAVE_SIG];
     var calc = _fnv1a(JSON.stringify(obj));
     if (sig && sig !== calc) return { ok: false, data: null, corrupt: true };
+    /* v2.3：旧存档的 food/water 在进入读档流程时迁移为现存消耗品，并重新签名回写 */
+    if (typeof migrateRunData === 'function' && migrateRunData(obj)) {
+      obj[SAVE_SIG] = _fnv1a(JSON.stringify(obj));
+      localStorage.setItem(slotKey(n), JSON.stringify(obj));
+    }
     return { ok: true, data: obj };
   } catch (e) {
     return { ok: false, data: null, corrupt: true };
@@ -6113,6 +6216,7 @@ function restoreRunBackup(n) {
     if (!raw) return false;
     var obj = JSON.parse(raw);
     delete obj[SAVE_SIG];
+    if (typeof migrateRunData === 'function') migrateRunData(obj);
     var sig = _fnv1a(JSON.stringify(obj));
     obj[SAVE_SIG] = sig;
     localStorage.setItem(slotKey(n), JSON.stringify(obj));
