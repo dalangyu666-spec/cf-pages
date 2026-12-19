@@ -16,7 +16,7 @@ AIGC:
 - 线上地址：`https://www.dalangyu.top`
 - 默认域名：`https://cf-pages-9is.pages.dev`
 - 仓库：`https://github.com/dalangyu666-spec/cf-pages`（分支 `main`）
-- 当前版本：**v2.4**（versionCode `16` / versionName `2.4`，发布于 2026-12-18）
+- 当前版本：**v2.5**（versionCode `17` / versionName `2.5`，发布于 2026-12-20）
 
 ## 目录结构
 
@@ -32,19 +32,25 @@ cf-pages/                          ← git 仓库根
 └── 灯下深渊 发布与更新教程.md      # 完整教程：发版、验证、排错
 ```
 
-## 文件清单（v2.4 实测）
+## 文件清单（v2.5 实测）
 
 | 文件 | 说明 | 大小 | SHA256 |
 | --- | --- | --- | --- |
-| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,257,412 字节 | `60DF3A4A43071139B6779083077A9DE834D9169131752EA0F3AA84739BA02C84` |
+| `index.html` | 网页版主文件（含全部 HTML/CSS/JS + 4 张场景插画 + 9 枚图标） | 1,263,939 字节 | `7F0B69F57F400C0535AF26FB398F031BAB3183E7A9BD184D5467BDA5DCA1DFD0` |
 | `bgm.mp3` | 唯一 BGM《灯下深渊》，80 kbps，全局单曲循环 | 2,646,870 字节 | `FA4A94DC0736F3EBAB56A7872354CEB7AB666D08665D7AE91BDAB5F98813922B` |
-| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 873 字节 | `62C579B78825A6BAF37DC1A91BD3715651517EEB0A5063332F704700D5A174FD` |
-| `apk/dxsy.apk` | 安卓安装包（v2.4 = versionCode 16） | 3,650,970 字节 | `B99E4BBF6BF2E24FAB90D6446115CA573133AD9543AD6733B9CFB497AC0DE7D7` |
+| `version.json` | 应用内更新清单（versionCode / apkUrl / size / sha256 / notes） | 921 字节 | `5CF239BEAE20D5E8B0F2BFE090CE49FC5E4DF19AC8C1D4F721A1A6DC599EA7C8` |
+| `apk/dxsy.apk` | 安卓安装包（v2.5 = versionCode 17） | 3,650,970 字节 | `1BA71B78730ED4614830C83FF62159AED21D2331196DB860DB611C88A54CF96E` |
 | `_headers` | Cloudflare Pages 响应头与缓存策略 | 2,130 字节 | `5E494406D77C3265E9820FC2E60C176FCD0EB3A9BAE40C18B54B5F5A95EAADBB` |
 
 > `index.html` 由开发机 `src\build_html.py` 生成，与 `output\灯下深渊.html`、`src\index.html` 三处字节一致；本表 hash 可用于快速核对线上文件是否被 CDN 篡改或缓存。
 
-## v2.4 更新亮点
+## v2.5 更新亮点
+
+- **灯火实时光影**：按灯火比例切换光影档位——灯火充足时场景更亮、视野更广（缩放更小）；灯火偏低时画面变暗收窄、边缘泛红；灯火将熄时暗红光影持续脉动
+- **献祭台**：层主战前出现祭台，可献祭生命（生命 -25%，层主生命 -12%）、理智（理智 -16，层主攻击 -18%）、灯火（灯火 -30%，层主生命 -12% 且灼烧 3 回合）三选一，也可不献祭直接迎战
+- **战前体验修复**：在祭台/迎战界面整理行囊使用物品不再误触发敌方回合；中断后恢复可回到祭台或迎战界面
+
+## v2.4 更新亮点（历史）
 
 - **静默检查点**：每推进 3 个节点写入独立检查点，主存档损坏时可从检查点恢复；返回离局提示「已保存进度」
 - **面板透明化**：选项面板改为完全透明，场景背景直接透出，消除断层感；卡片更紧凑，休整五选项一屏完整显示
